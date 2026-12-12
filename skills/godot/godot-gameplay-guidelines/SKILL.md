@@ -1,31 +1,32 @@
 ---
 name: "godot-gameplay-guidelines"
-description: "Godot 4.7 gameplay implementation and review. Use when changing gameplay behavior, scene ownership, game feel, or runtime performance."
+description: "Build and review Godot 4.7 gameplay and editor tools. Use for gameplay changes, content authoring, playable test scenes, prototypes, scene ownership, game feel or runtime performance."
 ---
 
 # Godot Gameplay Guidelines
 
-Close a feedback loop: define the player-visible change, give it a clear Godot owner, run it, and observe what happened.
+## Leave creative decisions to the author
 
-## Choose experiment or production
+Help the author create, inspect and playtest content in Godot without editing code. Suggest options, teach techniques and build the tools they choose. Ask before deciding an open creative question, including what the player sees, hears or feels. Use placeholders only as agreed.
 
-Before production implementation, decide whether the player-visible behavior is settled through evidence. When input, game feel, pacing, camera, feedback, or interaction flow remains materially uncertain, stop the production workflow and use one disposable experiment to settle one question.
+Work in the project the author has open, one change at a time. Use the existing checkout unless asked to create a worktree. Check for overlapping edits before touching a scene the author is editing.
 
-Read [Prototyping](references/prototyping.md) for the experiment defaults. Return to the production workflow only when the verdict settles the intended behavior and identifies a representative scenario that can prove it.
+## Choose how to playtest
+
+- **Repeated iteration.** Give each major system a scene the author can run on its own with F6. Use the real scene directly if it already starts in the right state. Otherwise propose a maintained test scene beside it. Read [Test scenes](references/test-scenes.md) when adding, changing or running one.
+- **Unsettled design.** If input, feel, pacing, camera, feedback or interaction still needs an experiment, pause production. Agree on one question, scope and what to discard. Follow [Prototyping](references/prototyping.md). Resume production only after the verdict settles the behavior and identifies a scenario that can prove it.
 
 ## Workflow
 
-1. **Define the change.** Inspect the relevant scenes, scripts, Resources, autoloads, and project commands. Identify the player-visible behavior, its owner, and a representative scene or scenario that can prove it works. During review, question whether the current architecture should exist before recommending ways to harden it.
+1. **Define the change.** Inspect the relevant scenes, scripts, Resources, autoloads and project commands. Identify who owns the behavior, what the player or author will do and how to verify the result. For creative work, name what the author edits and where they see the result. Read [Authoring](references/authoring.md) when designing or changing that interaction.
 
-   Complete when the behavior, owner, and evidence are clear.
+   Before building, agree on any new or changed entities, boundaries, data and authoring controls. Reuse decisions already made. In review, question whether the current architecture needs to exist before recommending how to harden it.
 
-2. **Implement or review it.** Apply every relevant default below. Explain any new global state, mutable Resource, custom framework, or performance system.
+2. **Implement or review one small change.** Apply the relevant defaults below. Explain exceptions and any new global state, mutable Resource, custom framework or performance system.
 
-   Complete when every relevant default is satisfied or has an explicit exception.
+3. **Validate in Godot.** Check changed scripts, exercise the agreed scenario and run the affected system’s test scene if it has one. Inspect editor and game errors even on a successful exit. Use runtime state for behavior and screenshots for appearance. Run the project’s full validation. Have a human playtest changes to game feel. Profile performance changes under representative load.
 
-3. **Validate it in Godot.** Check changed scripts, run the representative scenario, and inspect editor and game errors. Prefer structured runtime evidence for behavior and screenshots for appearance. Run the project's full validation. A human must playtest game-feel changes; profile performance changes under representative load.
-
-   Complete when every claim has evidence or is clearly reported as pending.
+   Tell the author which scene to open, what to try and what you verified. Identify any checks still pending.
 
 ## Defaults
 

@@ -75,7 +75,7 @@ _Note: I've adapted most of these skills from other people's skills to suit my n
 | [`hci`](./skills/ux-accessibility/hci/SKILL.md) | Improve any human-facing surface with usability and accessibility guidance |
 | [`frontend-hci-review`](./skills/ux-accessibility/frontend-hci-review/SKILL.md) | Audit frontend flows, responsive behavior, and interaction states |
 | [`ruby-sorbet-rails`](./skills/ruby-sorbet-rails/ruby-sorbet-rails/SKILL.md) | Work in Rails with Sorbet, Tapioca, RuboCop, and native conventions |
-| [`godot-gameplay-guidelines`](./skills/godot/godot-gameplay-guidelines/SKILL.md) | Build and review Godot 4.7 gameplay with a tight feedback loop |
+| [`godot-gameplay-guidelines`](./skills/godot/godot-gameplay-guidelines/SKILL.md) | Build and review Godot 4.7 gameplay, editor tools and playable test scenes |
 
 ### Notes, reports, and learning
 
