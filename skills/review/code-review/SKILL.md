@@ -105,6 +105,23 @@ Classify each introduced finding in two steps:
 1. **Decide whether correction can wait until after merge.** A reproduction establishes a defect, not a requirement to delay delivery. Explain the supported consequence that makes deferral acceptable or unacceptable. A material failure of the promised outcome can justify correction before merge without catastrophic harm; establish which agreed outcome fails and how much of the intended use it prevents. An error in the behavior being improved does not by itself establish that the outcome fails materially. Respect explicit partial scope and distinguish a useful partial improvement from failure to deliver the agreed outcome. Use **Non-blocking** when the supported risk is acceptable and correction is optional or suitable for follow-up. Otherwise, identify why correction is required before merge and continue to step 2.
 2. **Decide whether the reviewer must see the correction before approving.** Use **Blocks approval** when the evidence establishes a significant business consequence if the current revision merges after approval. The reviewer should see the correction first. Use **Blocks merge** when correction is required before merge but the supported consequence does not warrant withholding approval; the reviewer may approve while leaving the correction with the author. Lack of a significant business consequence does not by itself make a finding non-blocking.
 
+When correction is required before merge, start with **Blocks merge**.
+Escalate to **Blocks approval** only when you can explain why leaving
+the correction with the author exposes the business to unacceptable risk.
+
+Distinguish the likelihood of the defect from the severity of its
+worst plausible consequence. A chain of individually plausible events
+does not establish that the resulting harm is likely.
+
+Before withholding approval, ask **What evidence makes Blocks merge
+insufficient for this finding?**
+
+| Evidence | Classification |
+|---|---|
+| An unusual combination of wording and model output produces an incorrect delivery date. | Blocks merge |
+| A common, supported delivery instruction consistently produces an incorrect date in unattended ordering. | Blocks approval |
+| A rare input demonstrably causes an irreversible duplicate charge. | Blocks approval |
+
 Choose the classification before considering the remediation. Use the correction's size or simplicity only to shape the suggestion.
 
 A specific missing contract, fact, or validation result may prevent a risk-proportionate decision without proving a defect. Treat it as a material confidence gap only when the unresolved consequence could justify withholding approval. Name the missing evidence and the decision it would settle; do not turn uncertainty alone into a blocking finding. A lower-consequence question may become a **Discussion** item when it meets the PR-level criteria below.
