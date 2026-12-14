@@ -116,6 +116,16 @@ does not establish that the resulting harm is likely.
 Before withholding approval, ask **What evidence makes Blocks merge
 insufficient for this finding?**
 
+Compare what happens with the defect against what would happen
+if the feature worked as intended. Assess the additional harm
+caused by the defect. A destructive operation does not make
+every defect in its workflow severe.
+
+Account for rollout controls. When a feature is disabled by
+default and requires deliberate activation, explain why the
+correction cannot safely be left with the author before rollout.
+Consider whether merging alone exposes existing users.
+
 | Evidence | Classification |
 |---|---|
 | An unusual combination of wording and model output produces an incorrect delivery date. | Blocks merge |
