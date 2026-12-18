@@ -41,6 +41,14 @@ Work in the project the author has open, one change at a time. Use the existing 
 - Let repeated gameplay needs earn an abstraction. Keep tunable gameplay values visible to designers and future maintainers.
 - Introduce data-oriented storage or performance systems only when measured scale or access patterns justify them.
 
+## Player interface
+
+- Reuse the same controls and visual hierarchy across related screens. Give actions a visible button surface over decorative backgrounds. Pair consistent outline icons with short labels where space allows. Keep accessible names for icon-only controls.
+- Distinguish primary, secondary and destructive actions through fill, border and wording. Follow the project's palette. In Postcard TCG, use navy for primary actions, white with a thin border for secondary actions and pale red with dark red text for destructive actions.
+- Keep navigation and existing content visible while refreshing. Switch tabs from memory, scope cached player data to the session and clear it on sign-out.
+- On a slow first load, delay placeholders briefly to avoid a flash and match their size to the incoming content. Show progress on the action the player tapped, prevent duplicate submissions and preserve usable content on failure with a way to retry.
+- Check narrow screens, slow responses, failures and account changes. Verify icon and label alignment in the rendered UI.
+
 ## Progressive References
 
 - Before changing physics bodies, node lifecycle, mutable Resources, TileMapLayer, navigation, performance-sensitive code, or a project migrating from Godot 4.6, read [Godot 4.7 correctness](references/godot-4-7-correctness.md).
